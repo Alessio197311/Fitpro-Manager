@@ -1,0 +1,177 @@
+/* ============================================
+   FitPro Manager - Responsive Styles
+   Mobile-First Responsive Design
+   ============================================ */
+
+/* ============================================
+   MOBILE (Default - up to 768px)
+   ============================================ */
+
+/* Hide desktop navigation on mobile */
+@media (max-width: 768px) {
+  .nav-menu {
+      display: none;
+  }
+  
+  .mobile-nav {
+      display: flex;
+  }
+  
+  .header-content {
+      padding: var(--spacing-sm) 0;
+  }
+  
+  .logo span {
+      font-size: 1.25rem;
+  }
+  
+  .section-title {
+      font-size: 1.5rem;
+  }
+  
+  .section-subtitle {
+      font-size: 1rem;
+  }
+  
+  /* Stats Grid - Single Column */
+  .stats-grid {
+      grid-template-columns: 1fr;
+  }
+  
+  /* Profile Card */
+  .profile-info {
+      flex-direction: column;
+      text-align: center;
+  }
+  
+  .profile-progress {
+      grid-template-columns: 1fr;
+  }
+  
+  /* Workout Selector */
+  .workout-selector {
+      grid-template-columns: 1fr;
+  }
+  
+  .workout-day-btn {
+      padding: var(--spacing-md);
+  }
+  
+  /* Exercise Specs */
+  .exercise-specs {
+      grid-template-columns: 1fr;
+  }
+  
+  /* Charts Grid */
+  .charts-grid {
+      grid-template-columns: 1fr;
+  }
+  
+  /* Calendar */
+  .calendar-day {
+      font-size: 0.75rem;
+      padding: 0.25rem;
+  }
+  
+  .calendar-day-number {
+      font-size: 0.875rem;
+  }
+  
+  .calendar-day-workout {
+      font-size: 0.5rem;
+  }
+  
+  .calendar-legend {
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+  }
+  
+  /* Exercises Grid */
+  .exercises-grid {
+      grid-template-columns: 1fr;
+  }
+  
+  /* Filter Buttons */
+  .filter-buttons {
+      justify-content: center;
+  }
+  
+  /* Forms */
+  .form-row {
+      grid-template-columns: 1fr;
+  }
+  
+  /* Modals */
+  .modal {
+      padding: var(--spacing-sm);
+  }
+  
+  .modal-content {
+      max-height: 80vh;
+  }
+  
+  .modal-header,
+  .modal-body {
+      padding: var(--spacing-lg);
+  }
+  
+  /* Achievements */
+  .achievements-list {
+      grid-template-columns: 1fr;
+  }
+  
+  .achievements-grid {
+      grid-template-columns: 1fr;
+  }
+  
+  /* Toast Notifications */
+  .toast-container {
+      top: 80px;
+      right: var(--spacing-sm);
+      left: var(--spacing-sm);
+  }
+  
+  .toast {
+      min-width: auto;
+  }
+  
+  /* PR Grid */
+  .pr-grid {
+      grid-template-columns: 1fr;
+  }
+  
+  /* Water Glasses */
+  .water-glasses {
+      grid-template-columns: repeat(5, 1fr);
+  }
+  
+  /* Calorie Circle */
+  .calorie-circle {
+      width: 200px;
+      height: 200px;
+  }
+  
+  .calorie-current {
+      font-size: 2rem;
+  }
+  
+  .calorie-target {
+      font-size: 1.25rem;
+  }
+  
+  /* Timer */
+  .timer-value {
+      font-size: 2rem;
+  }
+  
+  .timer-controls {
+      flex-direction: column;
+      width: 100%;
+  }
+  
+  .timer-controls .btn {
+      width: 100%;
+  }
+}
+
+/* ============================================

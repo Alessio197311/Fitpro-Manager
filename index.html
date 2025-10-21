@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPro Manager - Il Tuo Assistente Fitness Personale</title>
+    <meta name="description" content="Programma fitness personalizzato per manager ambiziosi">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Confetti for celebrations -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>FitPro Manager</span>
+                </div>
+                <nav class="nav-menu">
+                    <button class="nav-btn active" data-section="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </button>
+                    <button class="nav-btn" data-section="workout">
+                        <i class="fas fa-fire"></i>
+                        <span>Allenamento</span>
+                    </button>
+                    <button class="nav-btn" data-section="progress">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Progressi</span>
+                    </button>
+                    <button class="nav-btn" data-section="calendar">
+                        <i class="fas fa-calendar"></i>
+                        <span>Calendario</span>
+                    </button>
+                    <button class="nav-btn" data-section="exercises">
+                        <i class="fas fa-book"></i>
+                        <span>Esercizi</span>
+                    </button>
+                    <button class="nav-btn" data-section="nutrition">
+                        <i class="fas fa-utensils"></i>
+                        <span>Alimentazione</span>
+                    </button>
+                </nav>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" title="Cambia tema">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="profile-btn" id="profileBtn">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <button class="mobile-nav-btn active" data-section="dashboard">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </button>
+        <button class="mobile-nav-btn" data-section="workout">
+            <i class="fas fa-fire"></i>
+            <span>Workout</span>
+        </button>
+        <button class="mobile-nav-btn" data-section="progress">
+            <i class="fas fa-chart-line"></i>
+            <span>Progressi</span>
+        </button>
+        <button class="mobile-nav-btn" data-section="calendar">
+            <i class="fas fa-calendar"></i>
+            <span>Calendario</span>
+        </button>
+        <button class="mobile-nav-btn" data-section="exercises">
+            <i class="fas fa-book"></i>
+            <span>Altro</span>
+        </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- DASHBOARD SECTION -->
+            <section id="dashboard" class="section active">
+                <div class="section-header">
+                    <h1 class="section-title">Ciao, Campione! 💪</h1>
+                    <p class="section-subtitle" id="motivationalQuote">La disciplina batte la motivazione. Sempre.</p>
+                </div>
+
+                <!-- Profile Card -->
+                <div class="profile-card card">
+                    <div class="profile-info">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-details">
+                            <h2 id="userName">Manager Fighter</h2>
+                            <div class="profile-stats">
+                                <span><i class="fas fa-birthday-cake"></i> 52 anni</span>
+                                <span><i class="fas fa-ruler-vertical"></i> 183 cm</span>
+                                <span><i class="fas fa-weight"></i> <span id="currentWeight">86</span> kg</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-progress">
+                        <div class="stat-box">
+                            <label>BMI Attuale</label>
+                            <div class="stat-value" id="currentBMI">25.7</div>
+                        </div>
+                        <div class="stat-box">
+                            <label>Obiettivo</label>
+                            <div class="stat-value target">80 kg</div>
+                        </div>
+                        <div class="stat-box">
+                            <label>Da Perdere</label>
+                            <div class="stat-value" id="weightToLose">6 kg</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="daysToGoal">---</h3>
+                            <p>Giorni a Giugno 2025</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="currentStreak">0</h3>
+                            <p>Giorni di Streak 🔥</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalWorkouts">0</h3>
+                            <p>Allenamenti Totali</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalXP">0</h3>
+                            <p>XP Guadagnati</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weight Progress Bar -->
+                <div class="card progress-card">
+                    <h3 class="card-title">Progresso Peso</h3>
+                    <div class="weight-progress-container">
+                        <div class="weight-markers">
+                            <span class="marker-start">86 kg</span>
+                            <span class="marker-end">80 kg</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="weightProgressBar"></div>
+                        </div>
+                        <p class="progress-text" id="weightProgressText">Inizia il tuo viaggio!</p>
+                    </div>
+                </div>
+
+                <!-- Next Workout -->
+                <div class="card next-workout-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-clock"></i>
+                            Prossimo Allenamento
+                        </h3>
+                    </div>
+                    <div class="next-workout-content" id="nextWorkoutContent">
+                        <div class="workout-preview">
+                            <div class="workout-badge" id="nextWorkoutDay">GIORNO A</div>
+                            <h4 id="nextWorkoutTitle">PUSH POWER</h4>
+                            <p id="nextWorkoutDesc">Petto, Spalle, Tricipiti, Addome</p>
+                            <div class="workout-time">
+                                <i class="fas fa-calendar-day"></i>
+                                <span id="nextWorkoutDate">Domani, 7:00 AM</span>
+                            </div>
+                            <button class="btn btn-primary btn-block" onclick="app.goToWorkout()">
+                                <i class="fas fa-play"></i>
+                                Inizia Allenamento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements Preview -->
+                <div class="card achievements-preview">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-trophy"></i>
+                            Achievement Recenti
+                        </h3>
+                    </div>
+                    <div class="achievements-list" id="achievementsPreview">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Weekly Challenge -->
+                <div class="card challenge-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-star"></i>
+                            Sfida Settimanale
+                        </h3>
+                    </div>
+                    <div class="challenge-content" id="weeklyChallenge">
+                        <p class="challenge-description">Aumenta di 5kg il tuo Back Squat</p>
+                        <div class="challenge-progress">
+                            <div class="challenge-progress-bar">
+                                <div class="challenge-progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span class="challenge-progress-text">0/5 kg</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WORKOUT SECTION -->
+            <section id="workout" class="section">
+                <div class="section-header">
+                    <h1 class="section-title">Oggi Mi Alleno 🔥</h1>
+                    <p class="section-subtitle">Focus totale. Esecuzione perfetta. Risultati garantiti.</p>
+                </div>
+
+                <!-- Workout Day Selector -->
+                <div class="workout-selector card">
+                    <button class="workout-day-btn active" data-day="A">
+                        <span class="day-label">GIORNO A</span>
+                        <span class="day-name">PUSH POWER</span>
+                    </button>
+                    <button class="workout-day-btn" data-day="B">
+                        <span class="day-label">GIORNO B</span>
+                        <span class="day-name">PULL POWER</span>
+                    </button>
+                    <button class="workout-day-btn" data-day="C">
+                        <span class="day-label">GIORNO C</span>
+                        <span class="day-name">LEGS & CIRCUIT</span>
+                    </button>
+                </div>
+
+                <!-- Workout Timer -->
+                <div class="card workout-timer">
+                    <div class="timer-display">
+                        <div class="timer-label">Tempo Allenamento</div>
+                        <div class="timer-value" id="workoutTimer">00:00</div>
+                    </div>
+                    <div class="timer-controls">
+                        <button class="btn btn-success" id="startWorkoutBtn">
+                            <i class="fas fa-play"></i> Inizia
+                        </button>
+                        <button class="btn btn-warning hidden" id="pauseWorkoutBtn">
+                            <i class="fas fa-pause"></i> Pausa
+                        </button>
+                        <button class="btn btn-danger hidden" id="stopWorkoutBtn">
+                            <i class="fas fa-stop"></i> Stop
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Workout Exercises Container -->
+                <div id="workoutExercisesContainer">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <!-- Complete Workout Button -->
+                <div class="workout-complete-section">
+                    <button class="btn btn-primary btn-lg btn-block" id="completeWorkoutBtn">
+                        <i class="fas fa-check-circle"></i>
+                        Workout Completato!
+                    </button>
+                    <div class="workout-notes">
+                        <label for="workoutNotes">Note Personali:</label>
+                        <textarea id="workoutNotes" placeholder="Come ti sei sentito oggi? Note sulla performance..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROGRESS SECTION -->
+            <section id="progress" class="section">
+                <div class="section-header">
+                    <h1 class="section-title">I Tuoi Progressi 📈</h1>
+                    <p class="section-subtitle">I numeri non mentono. Guarda quanto sei cresciuto!</p>
+                </div>
+
+                <!-- Add Measurement -->
+                <div class="card add-measurement">
+                    <h3 class="card-title">
+                        <i class="fas fa-plus-circle"></i>
+                        Aggiungi Misurazione
+                    </h3>
+                    <form id="measurementForm" class="measurement-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="measurementDate">Data</label>
+                                <input type="date" id="measurementDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="measurementWeight">Peso (kg)</label>
+                                <input type="number" id="measurementWeight" step="0.1" min="50" max="150" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="measurementWaist">Circonferenza Addome (cm)</label>
+                                <input type="number" id="measurementWaist" step="0.5" min="50" max="150">
+                            </div>
+                            <div class="form-group">
+                                <label for="measurementBiceps">Circonferenza Bicipiti (cm)</label>
+                                <input type="number" id="measurementBiceps" step="0.5" min="20" max="60">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Salva Misurazione
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="card chart-card">
+                        <h3 class="card-title">Andamento Peso</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="weightChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card chart-card">
+                        <h3 class="card-title">Circonferenza Addome</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="waistChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card chart-card">
+                        <h3 class="card-title">Circonferenza Bicipiti</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="bicepsChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card chart-card">
+                        <h3 class="card-title">Allenamenti Mensili</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="workoutsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Records -->
+                <div class="card pr-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-medal"></i>
+                        Record Personali (PR)
+                    </h3>
+                    <div class="pr-grid" id="personalRecordsGrid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                    <button class="btn btn-secondary" id="addPRBtn">
+                        <i class="fas fa-plus"></i>
+                        Aggiungi Nuovo PR
+                    </button>
+                </div>
+
+                <!-- All Achievements -->
+                <div class="card achievements-full">
+                    <h3 class="card-title">
+                        <i class="fas fa-trophy"></i>
+                        Tutti gli Achievement
+                    </h3>
+                    <div class="achievements-grid" id="allAchievements">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- CALENDAR SECTION -->
+            <section id="calendar" class="section">
+                <div class="section-header">
+                    <h1 class="section-title">Calendario Allenamenti 📅</h1>
+                    <p class="section-subtitle">Pianifica e traccia ogni sessione</p>
+                </div>
+
+                <div class="card calendar-card">
+                    <div class="calendar-header">
+                        <button class="btn btn-secondary" id="prevMonthBtn">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 id="calendarMonthYear">Dicembre 2024</h3>
+                        <button class="btn btn-secondary" id="nextMonthBtn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                    <div class="calendar-legend">
+                        <div class="legend-item">
+                            <span class="legend-color completed"></span>
+                            <span>Completato</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color scheduled"></span>
+                            <span>Programmato</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color missed"></span>
+                            <span>Saltato</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color rest"></span>
+                            <span>Riposo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workout History -->
+                <div class="card workout-history">
+                    <h3 class="card-title">
+                        <i class="fas fa-history"></i>
+                        Storico Allenamenti
+                    </h3>
+                    <div class="history-list" id="workoutHistory">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXERCISES LIBRARY SECTION -->
+            <section id="exercises" class="section">
+                <div class="section-header">
+                    <h1 class="section-title">Libreria Esercizi 📚</h1>
+                    <p class="section-subtitle">Tecnica perfetta per risultati perfetti</p>
+                </div>
+
+                <!-- Exercise Search -->
+                <div class="card search-card">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="exerciseSearch" placeholder="Cerca esercizio...">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">Tutti</button>
+                        <button class="filter-btn" data-filter="petto">Petto</button>
+                        <button class="filter-btn" data-filter="spalle">Spalle</button>
+                        <button class="filter-btn" data-filter="schiena">Schiena</button>
+                        <button class="filter-btn" data-filter="braccia">Braccia</button>
+                        <button class="filter-btn" data-filter="gambe">Gambe</button>
+                        <button class="filter-btn" data-filter="addome">Addome</button>
+                    </div>
+                </div>
+
+                <!-- Exercises Grid -->
+                <div class="exercises-grid" id="exercisesGrid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- NUTRITION SECTION -->
+            <section id="nutrition" class="section">
+                <div class="section-header">
+                    <h1 class="section-title">Alimentazione 🥗</h1>
+                    <p class="section-subtitle">L'allenamento è il 30%, la nutrizione è il 70%</p>
+                </div>
+
+                <!-- Daily Calories -->
+                <div class="card calories-card">
+                    <h3 class="card-title">Calorie Giornaliere</h3>
+                    <div class="calories-target">
+                        <div class="calorie-circle">
+                            <svg viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="90" fill="none" stroke="#e5e7eb" stroke-width="20"></circle>
+                                <circle id="calorieProgress" cx="100" cy="100" r="90" fill="none" stroke="#10b981" stroke-width="20" 
+                                        stroke-dasharray="565.48" stroke-dashoffset="565.48" transform="rotate(-90 100 100)"></circle>
+                            </svg>
+                            <div class="calorie-text">
+                                <span class="calorie-current" id="caloriesCurrent">0</span>
+                                <span class="calorie-separator">/</span>
+                                <span class="calorie-target" id="caloriesTarget">2200</span>
+                                <span class="calorie-unit">kcal</span>
+                            </div>
+                        </div>
+                    </div>
+                    <form id="caloriesForm" class="calories-form">
+                        <div class="form-group">
+                            <label for="dailyCalories">Calorie assunte oggi:</label>
+                            <input type="number" id="dailyCalories" step="50" min="0" max="5000" placeholder="es. 2000">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Aggiorna
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Hydration Tracker -->
+                <div class="card hydration-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-tint"></i>
+                        Idratazione
+                    </h3>
+                    <p class="hydration-target">Obiettivo: 2.5 litri al giorno</p>
+                    <div class="water-glasses" id="waterGlasses">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                    <button class="btn btn-secondary" id="addWaterBtn">
+                        <i class="fas fa-plus"></i>
+                        Aggiungi Bicchiere (250ml)
+                    </button>
+                    <p class="hydration-total">Totale: <span id="waterTotal">0</span> ml / 2500 ml</p>
+                </div>
+
+                <!-- Nutrition Notes -->
+                <div class="card nutrition-notes">
+                    <h3 class="card-title">
+                        <i class="fas fa-sticky-note"></i>
+                        Note Alimentazione
+                    </h3>
+                    <div class="notes-list" id="nutritionNotes">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                    <form id="addNutritionNoteForm" class="add-note-form">
+                        <textarea id="nutritionNoteText" placeholder="Cosa hai mangiato oggi? Come ti sei sentito?"></textarea>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Aggiungi Nota
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Nutrition Tips -->
+                <div class="card tips-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-lightbulb"></i>
+                        Consigli Nutrizionali
+                    </h3>
+                    <ul class="tips-list">
+                        <li><i class="fas fa-check"></i> Deficit calorico moderato: -500 kcal/giorno per perdere ~0.5kg/settimana</li>
+                        <li><i class="fas fa-check"></i> Proteine: 1.8-2g per kg di peso corporeo (155-170g/giorno)</li>
+                        <li><i class="fas fa-check"></i> Carboidrati: Concentrati nei pasti pre e post workout</li>
+                        <li><i class="fas fa-check"></i> Grassi sani: 0.8-1g per kg (70-85g/giorno) - noci, olio EVO, salmone</li>
+                        <li><i class="fas fa-check"></i> Pasto pre-workout (6:00): Caffè + banana + mandorle</li>
+                        <li><i class="fas fa-check"></i> Pasto post-workout (8:00): Proteine + carboidrati complessi</li>
+                        <li><i class="fas fa-check"></i> Idratazione: Bevi acqua costantemente durante la giornata</li>
+                        <li><i class="fas fa-check"></i> Spuntino serale: Leggero, evita carboidrati raffinati dopo le 20:00</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modals -->
+    
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Il Tuo Profilo</h2>
+                <button class="modal-close" onclick="app.closeModal('profileModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="profileName">Nome</label>
+                        <input type="text" id="profileName" placeholder="Il tuo nome">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profileAge">Età</label>
+                            <input type="number" id="profileAge" value="52" min="18" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="profileHeight">Altezza (cm)</label>
+                            <input type="number" id="profileHeight" value="183" min="140" max="220">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileGoalWeight">Peso Obiettivo (kg)</label>
+                        <input type="number" id="profileGoalWeight" value="80" step="0.1" min="50" max="150">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-save"></i>
+                        Salva Profilo
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exercise Detail Modal -->
+    <div id="exerciseModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="exerciseModalTitle">Esercizio</h2>
+                <button class="modal-close" onclick="app.closeModal('exerciseModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="exerciseModalBody">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add PR Modal -->
+    <div id="addPRModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nuovo Record Personale</h2>
+                <button class="modal-close" onclick="app.closeModal('addPRModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addPRForm">
+                    <div class="form-group">
+                        <label for="prExercise">Esercizio</label>
+                        <select id="prExercise" required>
+                            <option value="">Seleziona esercizio</option>
+                            <option value="panca">Panca Piana</option>
+                            <option value="military">Military Press</option>
+                            <option value="stacco">Stacco da Terra</option>
+                            <option value="squat">Back Squat</option>
+                            <option value="pullup">Pull-up</option>
+                            <option value="rematore">Rematore Bilanciere</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="prWeight">Peso (kg)</label>
+                        <input type="number" id="prWeight" step="0.5" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prReps">Ripetizioni</label>
+                        <input type="number" id="prReps" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prDate">Data</label>
+                        <input type="date" id="prDate" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-medal"></i>
+                        Salva Record
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rest Timer Modal -->
+    <div id="restTimerModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-body text-center">
+                <h2>Recupero</h2>
+                <div class="rest-timer-display">
+                    <div class="rest-timer-circle">
+                        <svg viewBox="0 0 200 200">
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="#e5e7eb" stroke-width="10"></circle>
+                            <circle id="restTimerProgress" cx="100" cy="100" r="90" fill="none" stroke="#10b981" stroke-width="10" 
+                                    stroke-dasharray="565.48" stroke-dashoffset="0" transform="rotate(-90 100 100)"></circle>
+                        </svg>
+                        <div class="rest-timer-text">
+                            <span id="restTimerValue">90</span>
+                            <span class="rest-timer-unit">sec</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block" onclick="app.skipRestTimer()">
+                    <i class="fas fa-forward"></i>
+                    Salta
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- JavaScript -->
+    <script src="data.js"></script>
+    <script src="charts.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
